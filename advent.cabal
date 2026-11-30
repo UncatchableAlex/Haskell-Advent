@@ -65,32 +65,32 @@ library
     Util.Parsers
     Util.PQueue
     Util.Util
-    2023
-    2023.Days.Day1
-    2023.Days.Day10
-    2023.Days.Day11
-    2023.Days.Day12
-    2023.Days.Day13
-    2023.Days.Day14
-    2023.Days.Day15
-    2023.Days.Day16
-    2023.Days.Day17
-    2023.Days.Day18
-    2023.Days.Day19
-    2023.Days.Day2
-    2023.Days.Day20
-    2023.Days.Day21
-    2023.Days.Day22
-    2023.Days.Day23
-    2023.Days.Day24
-    2023.Days.Day25
-    2023.Days.Day3
-    2023.Days.Day4
-    2023.Days.Day5
-    2023.Days.Day6
-    2023.Days.Day7
-    2023.Days.Day8
-    2023.Days.Day9
+    Y2023
+    Y2023.Days.Day1
+    Y2023.Days.Day10
+    Y2023.Days.Day11
+    Y2023.Days.Day12
+    Y2023.Days.Day13
+    Y2023.Days.Day14
+    Y2023.Days.Day15
+    Y2023.Days.Day16
+    Y2023.Days.Day17
+    Y2023.Days.Day18
+    Y2023.Days.Day19
+    Y2023.Days.Day2
+    Y2023.Days.Day20
+    Y2023.Days.Day21
+    Y2023.Days.Day22
+    Y2023.Days.Day23
+    Y2023.Days.Day24
+    Y2023.Days.Day25
+    Y2023.Days.Day3
+    Y2023.Days.Day4
+    Y2023.Days.Day5
+    Y2023.Days.Day6
+    Y2023.Days.Day7
+    Y2023.Days.Day8
+    Y2023.Days.Day9
     Y2024
     Y2024.Days.Day1
     Y2024.Days.Day10
@@ -143,7 +143,6 @@ library
     Y2026.Days.Day8
     Y2026.Days.Day9
 
-
   -- LANGUAGE extensions used by modules in this package.
   -- other-extensions:
 
@@ -192,32 +191,32 @@ executable advent
     Util.Parsers
     Util.PQueue
     Util.Util
-    2023
-    2023.Days.Day1
-    2023.Days.Day10
-    2023.Days.Day11
-    2023.Days.Day12
-    2023.Days.Day13
-    2023.Days.Day14
-    2023.Days.Day15
-    2023.Days.Day16
-    2023.Days.Day17
-    2023.Days.Day18
-    2023.Days.Day19
-    2023.Days.Day2
-    2023.Days.Day20
-    2023.Days.Day21
-    2023.Days.Day22
-    2023.Days.Day23
-    2023.Days.Day24
-    2023.Days.Day25
-    2023.Days.Day3
-    2023.Days.Day4
-    2023.Days.Day5
-    2023.Days.Day6
-    2023.Days.Day7
-    2023.Days.Day8
-    2023.Days.Day9
+    Y2023
+    Y2023.Days.Day1
+    Y2023.Days.Day10
+    Y2023.Days.Day11
+    Y2023.Days.Day12
+    Y2023.Days.Day13
+    Y2023.Days.Day14
+    Y2023.Days.Day15
+    Y2023.Days.Day16
+    Y2023.Days.Day17
+    Y2023.Days.Day18
+    Y2023.Days.Day19
+    Y2023.Days.Day2
+    Y2023.Days.Day20
+    Y2023.Days.Day21
+    Y2023.Days.Day22
+    Y2023.Days.Day23
+    Y2023.Days.Day24
+    Y2023.Days.Day25
+    Y2023.Days.Day3
+    Y2023.Days.Day4
+    Y2023.Days.Day5
+    Y2023.Days.Day6
+    Y2023.Days.Day7
+    Y2023.Days.Day8
+    Y2023.Days.Day9
     Y2024
     Y2024.Days.Day1
     Y2024.Days.Day10
