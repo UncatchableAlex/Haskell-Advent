@@ -1,4 +1,5 @@
-cabal-version:      3.0
+cabal-version: 3.0
+
 -- The cabal-version field refers to the version of the .cabal specification,
 -- and can be different from the cabal-install (the tool) version and the
 -- Cabal (the library) version you are using. As such, the Cabal (the library)
@@ -11,7 +12,7 @@ cabal-version:      3.0
 --   http://haskell.org/cabal/users-guide/
 --
 -- The name of the package.
-name:               advent
+name:          advent
 
 -- The package version.
 -- See the Haskell package versioning policy (PVP) for standards
@@ -20,7 +21,7 @@ name:               advent
 -- PVP summary:     +-+------- breaking API changes
 --                  | | +----- non-breaking API additions
 --                  | | | +--- code changes with no API change
-version:            0.1.0.0
+version:       0.1.0.0
 
 -- A short (one-line) description of the package.
 -- synopsis:
@@ -29,20 +30,20 @@ version:            0.1.0.0
 -- description:
 
 -- The license under which the package is released.
-license:            BSD-3-Clause
+license:       BSD-3-Clause
 
 -- The file containing the license text.
 --license-file:       LICENSE
 
 -- The package author(s).
-author:             alex
+author:        alex
 
 -- An email address to which users can send suggestions, bug reports, and patches.
-maintainer:         mjk711@alumni.ku.dk
+maintainer:    mjk711@alumni.ku.dk
 
 -- A copyright notice.
 -- copyright:
-build-type:         Simple
+build-type:    Simple
 
 -- Extra doc files to be distributed with the package, such as a CHANGELOG or a README.
 -- extra-doc-files:    CHANGELOG.md
@@ -51,158 +52,156 @@ build-type:         Simple
 -- extra-source-files:
 
 common common
-    ghc-options: -Wall
-    default-language: Haskell2010
+  ghc-options:      -Wall
+  default-language: Haskell2010
 
 library
-    import:  common
+  import:          common
 
-    -- Modules included in this executable, other than Main.
-    exposed-modules: 
-        Y2024.DAYS.Day1,
-        Y2024.DAYS.Day2,
-        Y2024.DAYS.Day3,
-        Y2024.DAYS.Day4,
-        Y2024.DAYS.Day5,
-        Y2024.DAYS.Day6,
-        Y2024.DAYS.Day7,
-        Y2024.DAYS.Day8,
-        Y2024.DAYS.Day9,
-        Y2024.DAYS.Day10,
-        Y2024.DAYS.Day11,
-        Y2024.DAYS.Day12,
-        Y2024.DAYS.Day13,
-        Y2024.DAYS.Day14,
-        Y2024.DAYS.Day15,
-        Y2024.DAYS.Day15_Pure,
-        Y2024.DAYS.Day16,
-        Y2024.DAYS.Day17,
-        Y2024.DAYS.Day18,
-        Y2024.DAYS.Day19,
-        Y2024.DAYS.Day20,
-        Y2024.DAYS.Day21,
-        Y2024.DAYS.Day22,
-        Y2024.DAYS.Day23,
-        Y2024.DAYS.Day24,
-        Y2024.DAYS.Day25,
-        Y2024,
-        Y2025.DAYS.Day1,
-        Y2025.DAYS.Day2,
-        Y2025.DAYS.Day3,
-        Y2025.DAYS.Day4,
-        Y2025.DAYS.Day5,
-        Y2025.DAYS.Day6,
-        Y2025.DAYS.Day7,
-        Y2025.DAYS.Day8,
-        Y2025.DAYS.Day9,
-        Y2025.DAYS.Day10,
-        Y2025.DAYS.Day11,
-        Y2025,
-        UTIL.Parsers,
-        UTIL.Util,
-        UTIL.LA,
-        UTIL.PQueue,
-        TESTS.PQueueTests
+  -- Modules included in this executable, other than Main.
+  exposed-modules:
+    Tests.PQueueTests
+    Util.LA
+    Util.Parsers
+    Util.PQueue
+    Util.Util
+    Y2024
+    Y2024.Days.Day1
+    Y2024.Days.Day10
+    Y2024.Days.Day11
+    Y2024.Days.Day12
+    Y2024.Days.Day13
+    Y2024.Days.Day14
+    Y2024.Days.Day15
+    Y2024.Days.Day15_Pure
+    Y2024.Days.Day16
+    Y2024.Days.Day17
+    Y2024.Days.Day18
+    Y2024.Days.Day19
+    Y2024.Days.Day2
+    Y2024.Days.Day20
+    Y2024.Days.Day21
+    Y2024.Days.Day22
+    Y2024.Days.Day23
+    Y2024.Days.Day24
+    Y2024.Days.Day25
+    Y2024.Days.Day3
+    Y2024.Days.Day4
+    Y2024.Days.Day5
+    Y2024.Days.Day6
+    Y2024.Days.Day7
+    Y2024.Days.Day8
+    Y2024.Days.Day9
+    Y2025
+    Y2025.Days.Day1
+    Y2025.Days.Day10
+    Y2025.Days.Day11
+    Y2025.Days.Day2
+    Y2025.Days.Day3
+    Y2025.Days.Day4
+    Y2025.Days.Day5
+    Y2025.Days.Day6
+    Y2025.Days.Day7
+    Y2025.Days.Day8
+    Y2025.Days.Day9
 
-    -- LANGUAGE extensions used by modules in this package.
-    -- other-extensions:
+  -- LANGUAGE extensions used by modules in this package.
+  -- other-extensions:
 
-    -- Other library packages from which modules are imported.
-    build-depends:    
-        base ^>=4.20.0.0,
-        megaparsec,
-        async,
-        containers,
-        split,
-        array,
-        parallel,
-        mtl,
-        transformers,
-        tasty,
-        tasty-hunit,
-        QuickCheck^>=2.15.0.1
+  -- Other library packages from which modules are imported.
+  build-depends:
+    , array
+    , base          ^>=4.20.0.0
+    , containers
+    , megaparsec
+    , mtl
+    , parallel
+    , QuickCheck    ^>=2.15.0.1
+    , split
+    , tasty
+    , tasty-hunit
+    , transformers
 
-    -- Directories containing source files.
-    hs-source-dirs:   src
-
+  -- async,
+  -- Directories containing source files.
+  hs-source-dirs:  src
 
 executable advent
-    import: common
-    -- .hs or .lhs file containing the Main module.
-    hs-source-dirs:   src
-    main-is: Main.hs
-    build-depends:    
-        base ^>=4.20.0.0,
-        advent,
-        megaparsec,
-        async,
-        containers,
-        split,
-        array,
-        parallel,
-        mtl,
-        transformers,
-        tasty,
-        tasty-hunit,
-        QuickCheck^>=2.15.0.1
+  import:         common
 
-    other-modules:
-        Y2024.DAYS.Day1,
-        Y2024.DAYS.Day2,
-        Y2024.DAYS.Day3,
-        Y2024.DAYS.Day4,
-        Y2024.DAYS.Day5,
-        Y2024.DAYS.Day6,
-        Y2024.DAYS.Day7,
-        Y2024.DAYS.Day8,
-        Y2024.DAYS.Day9,
-        Y2024.DAYS.Day10,
-        Y2024.DAYS.Day11,
-        Y2024.DAYS.Day12,
-        Y2024.DAYS.Day13,
-        Y2024.DAYS.Day14,
-        Y2024.DAYS.Day15,
-        Y2024.DAYS.Day15_Pure,
-        Y2024.DAYS.Day16,
-        Y2024.DAYS.Day17,
-        Y2024.DAYS.Day18,
-        Y2024.DAYS.Day19,
-        Y2024.DAYS.Day20,
-        Y2024.DAYS.Day21,
-        Y2024.DAYS.Day22,
-        Y2024.DAYS.Day23,
-        Y2024.DAYS.Day24,
-        Y2024.DAYS.Day25,
-        Y2024,
-        Y2025.DAYS.Day1,
-        Y2025.DAYS.Day2,
-        Y2025.DAYS.Day3,
-        Y2025.DAYS.Day4,
-        Y2025.DAYS.Day5,
-        Y2025.DAYS.Day6,
-        Y2025.DAYS.Day7,
-        Y2025.DAYS.Day8,
-        Y2025.DAYS.Day9,
-        Y2025.DAYS.Day10,
-        Y2025.DAYS.Day11,
-        Y2025,
-        UTIL.Parsers,
-        UTIL.Util,
-        UTIL.LA,
-        UTIL.PQueue,
-        TESTS.PQueueTests
+  -- .hs or .lhs file containing the Main module.
+  hs-source-dirs: src
+  main-is:        Main.hs
+  build-depends:
+    , advent
+    , array
+    , base          ^>=4.20.0.0
+    , containers
+    , megaparsec
+    , mtl
+    , parallel
+    , QuickCheck    ^>=2.15.0.1
+    , split
+    , tasty
+    , tasty-hunit
+    , transformers
 
+  -- async,
+  other-modules:
+    Tests.PQueueTests
+    Util.LA
+    Util.Parsers
+    Util.PQueue
+    Util.Util
+    Y2024
+    Y2024.Days.Day1
+    Y2024.Days.Day10
+    Y2024.Days.Day11
+    Y2024.Days.Day12
+    Y2024.Days.Day13
+    Y2024.Days.Day14
+    Y2024.Days.Day15
+    Y2024.Days.Day15_Pure
+    Y2024.Days.Day16
+    Y2024.Days.Day17
+    Y2024.Days.Day18
+    Y2024.Days.Day19
+    Y2024.Days.Day2
+    Y2024.Days.Day20
+    Y2024.Days.Day21
+    Y2024.Days.Day22
+    Y2024.Days.Day23
+    Y2024.Days.Day24
+    Y2024.Days.Day25
+    Y2024.Days.Day3
+    Y2024.Days.Day4
+    Y2024.Days.Day5
+    Y2024.Days.Day6
+    Y2024.Days.Day7
+    Y2024.Days.Day8
+    Y2024.Days.Day9
+    Y2025
+    Y2025.Days.Day1
+    Y2025.Days.Day10
+    Y2025.Days.Day11
+    Y2025.Days.Day2
+    Y2025.Days.Day3
+    Y2025.Days.Day4
+    Y2025.Days.Day5
+    Y2025.Days.Day6
+    Y2025.Days.Day7
+    Y2025.Days.Day8
+    Y2025.Days.Day9
 
 test-suite advent-test
-    import: common
-    type: exitcode-stdio-1.0
-   -- hs-source-dirs:   tests
-    main-is: runtests.hs
-    
-    build-depends:
-        base
-        , tasty
-        , advent
-        , tasty
-        , tasty-hunit
-        , QuickCheck^>=2.15.0.1
+  import:        common
+  type:          exitcode-stdio-1.0
+
+  -- hs-source-dirs:   tests
+  main-is:       runtests.hs
+  build-depends:
+    , advent
+    , base
+    , QuickCheck   ^>=2.15.0.1
+    , tasty
+    , tasty-hunit

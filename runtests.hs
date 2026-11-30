@@ -1,4 +1,4 @@
-import TESTS.PQueueTests (tests)
+import Tests.PQueueTests (tests)
 import Test.Tasty (defaultMain, testGroup)
 
 main :: IO ()
