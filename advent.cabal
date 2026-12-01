@@ -134,6 +134,7 @@ library
     Y2026.Days.Day1
     Y2026.Days.Day10
     Y2026.Days.Day11
+    Y2026.Days.Day12
     Y2026.Days.Day2
     Y2026.Days.Day3
     Y2026.Days.Day4
@@ -260,6 +261,7 @@ executable advent
     Y2026.Days.Day1
     Y2026.Days.Day10
     Y2026.Days.Day11
+    Y2026.Days.Day12
     Y2026.Days.Day2
     Y2026.Days.Day3
     Y2026.Days.Day4
