@@ -1,19 +1,20 @@
--- ADVENT TEMPLATE. MODIFY TO SOLVE
---
-
 module Y2026.Days.Day2 (day2) where
 
-import Text.Megaparsec (anySingleBut, many, sepEndBy, anySingleBut)
-import Text.Megaparsec.Char (eol)
-import Util.Parsers (Parser, parse')
+import Data.List (elemIndex, sortOn)
+import Data.Maybe (catMaybes)
+import Util.Util (nofail)
 
-pInput :: Parser [[Char]]
-pInput = sepEndBy (many $ anySingleBut ('\n')) eol
+part2 :: [Char] -> Int
+part2 lets = part1 $ sortOn (\x -> nofail $ elemIndex x "rvbgyo") lets
 
-run :: [[Char]] -> (Int, Int)
-run _ = (1, 1)
+part1 :: [Char] -> Int
+part1 lets = fst $ foldl' f (0, 0) indices
+  where
+    indices = catMaybes $ map (`elemIndex` "roygbv") lets
+    f (acc, pos) next = (acc + next - pos + 6 * (fromEnum $ next <= pos), next)
 
 day2 :: IO (Int, Int)
 day2 = do
   content <- readFile "src/Y2026/inputs/day2.txt"
-  pure $ parse' content $ run <$> pInput
+  let delined = init content
+  pure (part1 delined, part2 delined)
