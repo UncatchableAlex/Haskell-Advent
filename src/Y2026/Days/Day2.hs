@@ -5,12 +5,12 @@ import Data.Maybe (catMaybes)
 import Util.Util (nofail)
 
 part2 :: [Char] -> Int
-part2 lets = part1 $ sortOn (\x -> nofail $ elemIndex x "rvbgyo") lets
+part2 colors = part1 $ sortOn (\x -> nofail $ elemIndex x "rvbgyo") colors
 
 part1 :: [Char] -> Int
-part1 lets = fst $ foldl' f (0, 0) indices
+part1 colors = fst $ foldl' f (0, 0) indices
   where
-    indices = catMaybes $ map (`elemIndex` "roygbv") lets
+    indices = catMaybes $ map (`elemIndex` "roygbv") colors
     f (acc, pos) next = (acc + next - pos + 6 * (fromEnum $ next <= pos), next)
 
 day2 :: IO (Int, Int)
