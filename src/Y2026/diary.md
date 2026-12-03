@@ -45,40 +45,49 @@ than sufficient for our purposes.
 The crucial insights:
 
 <ol>
-    <li>
-        Each square only has a single upper-lefthand vertex. Given a candidate vertex
-        $v_\text{ul}$, we will test whether it is the sole upper-lefthand vertex
-        of a square $S$.
-        ```Haskell
-        left <- [j | j <- [scol .. ecol], arr ! (i, j) == '#']
-        ```
-    </li>
-    <li> For $v_\text{ul}$ to be an upper-lefthand vertex, it must share a row
-        with the upper-righthand vertex $v_\text{ur}$. We will test every tree
-        to the right of $v_\text{ul}$ on its row as a candidate for $v_\text{ur}$.
-        ```Haskell
-            right <- [j | j <- [left + 1 .. rightBound], arr ! (i, j) == '#']
-        ```
-    </li>
-    <li>
-        The edges $v_\text{ul}$ and $v_\text{ur}$ completely determine $S$. We
-        can easily check the locations of the bottom two vertices to see if they
-        contain trees.
-        ```Haskell
-            ... $ arr ! (i + diff, left) == '#' && arr ! (i + diff, right) == '#'
-        ```
-    </li>
-    <li>
-        When evaluating candidates for $v_\text{ur}$, we don't need to check *every*
-        spot to the right of $v_{ul}$ on its row. If the horizontal difference between
-        $v_\text{ul}$ and $v_\text{ur}$ is greater than the vertical distance between
-        $v_\text{ul}$ an the bottom of the grid, then $S$ won't fit. We can therefore
-        impose an upper bound on the max column in which $v_\text{ur}$ may exist:
-        ```Haskell
-            let rightBound = min rows (rows + left - i)
-            right <- [j | j <- [left + 1 .. rightBound], arr ! (i, j) == '#']
-        ```
-    </li>
+ <li>
+Each square only has a single upper-lefthand vertex. Given a candidate vertex
+$v_\text{ul}$, we will test whether it is the sole upper-lefthand vertex
+of a square $S$.
+
+```Haskell
+left <- [j | j <- [scol .. ecol], arr ! (i, j) == '#']
+```
+
+</li>
+<li>
+For $v_\text{ul}$ to be an upper-lefthand vertex, it must share a row
+with the upper-righthand vertex $v_\text{ur}$. We will test every tree
+to the right of $v_\text{ul}$ on its row as a candidate for $v_\text{ur}$.
+
+```Haskell
+right <- [j | j <- [left + 1 .. rightBound], arr ! (i, j) == '#']
+```
+
+</li>
+<li>
+The edges $v_\text{ul}$ and $v_\text{ur}$ completely determine $S$. We
+can easily check the locations of the bottom two vertices to see if they
+contain trees.
+
+```Haskell
+... $ arr ! (i + diff, left) == '#' && arr ! (i + diff, right) == '#'
+```
+
+</li>
+<li>
+When evaluating candidates for $v_\text{ur}$, we don't need to check *every*
+spot to the right of $v_{ul}$ on its row. If the horizontal difference between
+$v_\text{ul}$ and $v_\text{ur}$ is greater than the vertical distance between
+$v_\text{ul}$ an the bottom of the grid, then $S$ won't fit. We can therefore
+impose an upper bound on the max column in which $v_\text{ur}$ may exist:
+
+```Haskell
+let rightBound = min rows (rows + left - i)
+right <- [j | j <- [left + 1 .. rightBound], arr ! (i, j) == '#']
+```
+
+</li>
 </ol>
 
 ### Part 2
