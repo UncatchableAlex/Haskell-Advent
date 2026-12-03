@@ -1,6 +1,6 @@
 # 2026 Analyses
 
-## Day 1
+## [Day 1](Days/Day1.hs)
 
 Easy solve with a sorted histogram. To make histograms in Haskell, I like the
 accumArray function from Data.Array. They even give a histogram example in the
@@ -47,13 +47,13 @@ The crucial insights:
 <ol>
     <li>
         Each square only has a single upper-lefthand vertex. Given a candidate vertex
-        $v_\text{ul}}$, we will test whether it is the sole upper-lefthand vertex
+        $v_\text{ul}$, we will test whether it is the sole upper-lefthand vertex
         of a square $S$.
         ```Haskell
         left <- [j | j <- [scol .. ecol], arr ! (i, j) == '#']
         ```
     </li>
-    <li> For $v_\text{ul}}$ to be an upper-lefthand vertex, it must share a row
+    <li> For $v_\text{ul}$ to be an upper-lefthand vertex, it must share a row
         with the upper-righthand vertex $v_\text{ur}$. We will test every tree
         to the right of $v_\text{ul}$ on its row as a candidate for $v_\text{ur}$.
         ```Haskell
