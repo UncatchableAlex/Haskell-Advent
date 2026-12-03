@@ -2,7 +2,7 @@ module Y2024.Days.Day19 (day19) where
 
 import Data.Array ((!), (//))
 import qualified Data.Array as A
-import Text.Megaparsec (sepBy, some)
+import Text.Megaparsec (sepEndBy, some)
 import Text.Megaparsec.Char (eol, letterChar, string)
 import Util.Parsers (Parser, parse')
 
@@ -13,8 +13,8 @@ type Combo = String
 pInput :: Parser ([Towel], [Combo])
 pInput =
   (,)
-    <$> ((sepBy (some letterChar) (string ", ")) <* (some eol))
-    <*> (sepBy (some letterChar) eol)
+    <$> ((sepEndBy (some letterChar) (string ", ")) <* (some eol))
+    <*> (sepEndBy (some letterChar) eol)
 
 countOrderings :: ([Towel], [Combo]) -> (Int, Int)
 countOrderings (towels, combos) =

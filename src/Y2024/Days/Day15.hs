@@ -9,7 +9,7 @@ import Data.Array.IArray (Array)
 import qualified Data.Array.IArray as IA
 import Data.Array.ST (STUArray)
 import qualified Data.Array.ST as STA
-import Text.Megaparsec (endBy, oneOf, sepBy, some)
+import Text.Megaparsec (endBy, oneOf, sepEndBy, some)
 import Text.Megaparsec.Char (eol)
 import Util.Parsers (Parser, parse')
 import Util.Util (arrayify2d, pairAdd)
@@ -26,7 +26,7 @@ parseGrid :: Parser (ST s (Warehouse s), RobotMoves)
 parseGrid =
   (,)
     <$> ((STA.thaw . arrayify2d) <$> endBy (some (oneOf "#.@O[]")) eol)
-    <*> (eol *> (concat <$> sepBy (some (oneOf "<>^v")) eol))
+    <*> (eol *> (concat <$> sepEndBy (some (oneOf "<>^v")) eol))
 
 moves :: Char -> Dir
 moves '<' = (0, -1)

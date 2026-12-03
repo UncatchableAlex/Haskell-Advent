@@ -1,6 +1,6 @@
 module Y2024.Days.Day13 (day13) where
 
-import Text.Megaparsec (sepBy, some)
+import Text.Megaparsec (sepEndBy, some)
 import Text.Megaparsec.Char (eol, string)
 import Text.Megaparsec.Char.Lexer (decimal)
 import Util.Parsers (Parser, parse')
@@ -44,6 +44,6 @@ part2 cost (c1, c2) = case solveSystem cost (10000000000000 + c1, 10000000000000
 day13 :: IO (Int, Int)
 day13 = do
   input <- readFile "src/Y2024/inputs/day13.txt"
-  let p1 = parse' input (sum <$> sepBy (pClaw part1) (some eol))
-  let p2 = parse' input (sum <$> sepBy (pClaw part2) (some eol))
+  let p1 = parse' input (sum <$> sepEndBy (pClaw part1) (some eol))
+  let p2 = parse' input (sum <$> sepEndBy (pClaw part2) (some eol))
   pure (p1, p2)

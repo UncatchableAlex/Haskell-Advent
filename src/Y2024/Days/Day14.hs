@@ -2,7 +2,7 @@ module Y2024.Days.Day14 (day14) where
 
 import Data.List (elemIndex, partition)
 import qualified Data.Map.Strict as M
-import Text.Megaparsec (sepBy)
+import Text.Megaparsec (sepEndBy)
 import Text.Megaparsec.Char (char, eol, space1, string)
 import Text.Megaparsec.Char.Lexer (decimal, signed)
 import Util.Parsers (Parser, parse')
@@ -20,7 +20,7 @@ signedDecimal :: Parser Int
 signedDecimal = signed (pure ()) decimal
 
 pRobots :: Parser [Robot]
-pRobots = sepBy pRobot eol
+pRobots = sepEndBy pRobot eol
   where
     pRobot =
       (,,,)
@@ -38,9 +38,9 @@ part1 (h, w) robots = M.foldl' (*) 1 (M.fromListWith (+) $ zip quadrants $ repea
     validPositions = filter (\(a, b) -> a /= halfw && b /= halfh) positions
     quadrants = map (\(a, b) -> (a > halfw, b > halfh)) validPositions
 
--- This is tricky. I assumed that he would try to be tricky and not put the tree in the middle
--- therefore, what I do is split the grid in half and shift one of the halves over the other.
--- I return the iteration with the lowest correlation that I detect. This was the first truely difficult problem
+-- This is tricky. I assumed that he would not put the tree in the middle
+-- therefore, my approach is to split the grid in half and shift one of the halves over the other.
+-- I return the iteration with the lowest correlation that I detect. This was the first truly  difficult problem
 -- of the season (although day 12 part 2 was also nasty).
 part2 :: Dims -> Int -> [Robot] -> Int
 part2 (h, w) s robots = nofail $ elemIndex (minimum $ correlations) correlations

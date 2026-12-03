@@ -5,7 +5,7 @@ import qualified Data.Array as A
 import Data.Maybe (catMaybes, fromJust)
 import Data.Set (Set)
 import qualified Data.Set as S
-import Text.Megaparsec (sepBy)
+import Text.Megaparsec (sepEndBy)
 import Text.Megaparsec.Char (char, eol)
 import Text.Megaparsec.Char.Lexer (decimal)
 import Util.PQueue (PQueue)
@@ -27,7 +27,7 @@ pRam lns = fmap (ram A.//) (corruptMemory <$> (pCorruption >>= (pure . take lns)
   where
     ram = A.array ((0, 0), (height, width)) [((i, j), True) | i <- [0 .. height], j <- [0 .. width]]
     corruptMemory corruption = [((x, y), False) | (y, x) <- corruption]
-    pCorruption = sepBy ((,) <$> (decimal <* char ',') <*> decimal) eol
+    pCorruption = sepEndBy ((,) <$> (decimal <* char ',') <*> decimal) eol
 
 binSearch :: String -> Int -> Int -> (Int, Int)
 binSearch input lo hi =
@@ -37,7 +37,7 @@ binSearch input lo hi =
           rams = map (\x -> parse' input $ pRam x) finalCandidates
           runs = catMaybes $ map (\(r, i) -> (\_ -> i) <$> dijkstra r) $ zip rams finalCandidates
           res = (last runs)
-       in parse' input $ fmap (!! res) $ sepBy ((,) <$> (decimal <* char ',') <*> decimal) eol
+       in parse' input $ fmap (!! res) $ sepEndBy ((,) <$> (decimal <* char ',') <*> decimal) eol
     else
       let mid = (lo + hi) `div` 2
           ram = parse' input $ pRam mid

@@ -1,9 +1,11 @@
 module Main where
 
 -- import Y2023 (days)
--- import Y2024 (days)
+import Y2024 (days)
+
 -- import Y2025 (days)
-import Y2026 (days)
+
+-- import Y2026 (days)
 
 main :: IO ()
 main = mapM_ printDay $ zip days [1 .. 25]

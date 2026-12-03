@@ -1,5 +1,6 @@
 module Y2024.Days.Day9 (day9) where
 
+import Data.Char (digitToInt, isDigit)
 import Data.List (find, partition)
 import Data.List.Split (splitOn)
 
@@ -26,7 +27,7 @@ part2 _ [] = 0
 day9 :: IO (Int, Int)
 day9 = do
   input <- readFile "src/Y2024/inputs/day9.txt"
-  let disk = drop 1 $ map read $ splitOn "" input
+  let disk = map digitToInt $ filter isDigit input
   let diskSums = scanl1 (+) (0 : disk)
   let isOdd = (\(_, _, i) -> i `mod` 2 /= 0)
   let (odds, evens) = partition isOdd $ zip3 disk diskSums [0 :: Int ..]

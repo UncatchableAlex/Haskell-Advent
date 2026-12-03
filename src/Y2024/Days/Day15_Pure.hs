@@ -2,7 +2,7 @@ module Y2024.Days.Day15_Pure (day15Pure) where
 
 import Data.Array (Array, (!), (//))
 import qualified Data.Array as A
-import Text.Megaparsec (endBy, oneOf, sepBy, some)
+import Text.Megaparsec (endBy, oneOf, sepEndBy, some)
 import Text.Megaparsec.Char (eol)
 import Util.Parsers (Parser, parse')
 import Util.Util (arrayify2d, pairAdd)
@@ -19,7 +19,7 @@ parseGrid :: Parser (Warehouse, RobotMoves)
 parseGrid =
   (,)
     <$> (arrayify2d <$> endBy (some (oneOf "#.@O[]")) eol)
-    <*> (eol *> (concat <$> sepBy (some (oneOf "<>^v")) eol))
+    <*> (eol *> (concat <$> sepEndBy (some (oneOf "<>^v")) eol))
 
 moves :: Char -> Dir
 moves '<' = (0, -1)

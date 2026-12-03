@@ -4,7 +4,7 @@ import Data.Array (Array, (!))
 import qualified Data.Array as A
 import Data.Bits (xor, (.<<.), (.|.))
 import Data.Maybe (catMaybes)
-import Text.Megaparsec (sepBy)
+import Text.Megaparsec (sepEndBy)
 import Text.Megaparsec.Char (char, eol, string)
 import Text.Megaparsec.Char.Lexer (decimal)
 import Util.Parsers (Parser, parse')
@@ -26,7 +26,7 @@ pComputerState = (,) <$> pRegisters <*> (eol *> pProgram)
         <*> ((string "Register C: ") *> decimal <* eol)
 
     pProgram :: Parser Program
-    pProgram = (string "Program: ") *> (arrayify1d <$> (sepBy decimal (char ',')))
+    pProgram = (string "Program: ") *> (arrayify1d <$> (sepEndBy decimal (char ','))) <* eol
 
 arrayify1d :: [Int] -> Array Int Int
 arrayify1d d = A.listArray (0, (length d) - 1) d

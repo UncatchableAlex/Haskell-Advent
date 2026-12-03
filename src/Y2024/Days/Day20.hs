@@ -3,7 +3,7 @@ module Y2024.Days.Day20 (day20) where
 import Data.Array (Array, (!), (//))
 import qualified Data.Array as A
 import Data.Char (chr, ord)
-import Text.Megaparsec (oneOf, sepBy, some)
+import Text.Megaparsec (oneOf, sepEndBy, some)
 import Text.Megaparsec.Char (eol)
 import Util.Parsers (Parser, parse')
 import Util.Util (arrayify2d)
@@ -16,7 +16,7 @@ nullPos :: Pos
 nullPos = (-1, -1)
 
 parseTrack :: Parser Track
-parseTrack = arrayify2d <$> sepBy (some (oneOf "#.SE")) eol
+parseTrack = arrayify2d <$> sepEndBy (some (oneOf "#.SE")) eol
 
 shortcutThreshold :: Int
 shortcutThreshold = 100

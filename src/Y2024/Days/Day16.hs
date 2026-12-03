@@ -5,7 +5,7 @@ import qualified Data.Array as A
 import qualified Data.Map as M
 import Data.Set (Set)
 import qualified Data.Set as S
-import Text.Megaparsec (oneOf, sepBy, some)
+import Text.Megaparsec (oneOf, sepEndBy, some)
 import Text.Megaparsec.Char (eol)
 import Util.PQueue (PQueue)
 import qualified Util.PQueue as PQ
@@ -20,15 +20,15 @@ type Dir = (Int, Int)
 
 type Path = [Pos]
 
--- this is as big as we will let our PQueue grow to. Things start getting 
--- REALLY slow past this threshold. Keep in mind, this is a crappy immutable 
--- datastructure that I made at 3 AM after reading a wikipedia article about 
+-- this is as big as we will let our PQueue grow to. Things start getting
+-- REALLY slow past this threshold. Keep in mind, this is a crappy immutable
+-- datastructure that I made at 3 AM after reading a wikipedia article about
 -- binomial heaps.
 maxQueueSize :: Int
 maxQueueSize = 500
 
 parseMaze :: Parser Maze
-parseMaze = arrayify2d <$> (sepBy (some (oneOf ".#ES")) eol)
+parseMaze = arrayify2d <$> (sepEndBy (some (oneOf ".#ES")) eol)
 
 -- would this go about 200x faster with an actual priority queue? Maybe...
 dijkstra :: Maze -> (Int, Int)
@@ -60,8 +60,8 @@ dijkstra maze = case step initialQ (S.singleton (start, (0, -1))) maxBound of
                     visitedNotPath = filter ((flip S.notMember pathSet) . fst) $ S.elems visited
                     otherPaths = step q'' (S.fromList visitedNotPath) score
                  in otherPaths >>= \p -> Just (score, S.union (snd p) $ S.fromList path)
-              else -- we found a path that wasn't the best. we can stop looking for other paths now, 
-                    -- we found all the good ones, they all suck now.
+              else -- we found a path that wasn't the best. we can stop looking for other paths now,
+              -- we found all the good ones, they all suck now.
                 Just (score, S.empty)
           else step (PQ.pushAll ms q'') (S.insert (pos, dir) visited) best
 
@@ -85,5 +85,7 @@ compact q = PQ.fromList $ map toScore $ M.assocs pathMap
 
 -- expecting (95444,513)
 day16 :: IO (Int, Int)
-day16 = readFile "src/Y2024/inputs/day16.txt" >>= \input -> 
-  pure $  parse' input (dijkstra <$> parseMaze)
+day16 =
+  readFile "src/Y2024/inputs/day16.txt" >>= \input ->
+    pure $ parse' input (dijkstra <$> parseMaze)
+
