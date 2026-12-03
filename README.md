@@ -6,8 +6,8 @@ This is a repo dedicated to solving the annual
 ## Downloading your inputs
 
 The creator of AoC requests that we don't share our personalized inputs, so I
-wrote a helpful bash script, [`fetch-inputs.sh`](/fetch-inputs.sh). To use it,
-log into [AoC](https://adventofcode.com), open developer tools, copy the session
+wrote a helpful bash script, [fetch-inputs.sh](/fetch-inputs.sh). To use it, log
+into [AoC](https://adventofcode.com), open developer tools, copy the session
 cookie and run the following from the project root:
 
 ```bash
@@ -22,15 +22,15 @@ history.
 ## Running these solutions
 
 To run my solutions, run `cabal run` from the project root. I have a few cabal
-dependencies, so consider checking out my [`advent.cabal`](/src/Y2026/diary.md)
+dependencies, so consider checking out my [advent.cabal](/src/Y2026/diary.md)
 file first to get a sense of what cabal will try to download to your machine.
 
-By default, [`Main.hs`](/src/Main.hs) will only run the latest year's challenge.
+By default, [Main.hs](/src/Main.hs) will only run the latest year's challenge.
 Modify the selected year at the top of `Main.hs` if you would like to run a
 different year.
 
 As of 2026, I'm trying to write a short summary of my solution in a file called
-[`diary.md`](/src/Y2026/diary.md) To see my personal insights, consider opening
+[diary.md](/src/Y2026/diary.md) To see my personal insights, consider opening
 that file too.
 
 ## Line endings

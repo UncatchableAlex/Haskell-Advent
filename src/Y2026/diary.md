@@ -8,7 +8,7 @@ accumArray function from Data.Array. They even give a histogram example in the
 We can then filter the histogram for nonzero entries, sort (ascending for part
 1, descending for part 2), and sum the first 3 elements.
 
-## Day 2
+## [Day 2](Days/Day2.hs)
 
 ### Part 1
 
@@ -37,3 +37,66 @@ r...rv...vb...bg...gy...y...o...o. So, we just sort the input in that order
 before solving it like part 1. There is certainly a better way to do this
 involving a histogram and a single linear pass, but an $n\lg n$ solution is more
 than sufficient for our purposes.
+
+## [Day 3](Days/Day3.hs)
+
+### Part 1
+
+The crucial insights:
+
+<ol>
+    <li>
+        Each square only has a single upper-lefthand vertex. Given a candidate vertex
+        $v_\text{ul}}$, we will test whether it is the sole upper-lefthand vertex
+        of a square $S$.
+        ```Haskell
+        left <- [j | j <- [scol .. ecol], arr ! (i, j) == '#']
+        ```
+    </li>
+    <li> For $v_\text{ul}}$ to be an upper-lefthand vertex, it must share a row
+        with the upper-righthand vertex $v_\text{ur}$. We will test every tree
+        to the right of $v_\text{ul}$ on its row as a candidate for $v_\text{ur}$.
+        ```Haskell
+            right <- [j | j <- [left + 1 .. rightBound], arr ! (i, j) == '#']
+        ```
+    </li>
+    <li>
+        The edges $v_\text{ul}$ and $v_\text{ur}$ completely determine $S$. We
+        can easily check the locations of the bottom two vertices to see if they
+        contain trees.
+        ```Haskell
+            ... $ arr ! (i + diff, left) == '#' && arr ! (i + diff, right) == '#'
+        ```
+    </li>
+    <li>
+        When evaluating candidates for $v_\text{ur}$, we don't need to check *every*
+        spot to the right of $v_{ul}$ on its row. If the horizontal difference between
+        $v_\text{ul}$ and $v_\text{ur}$ is greater than the vertical distance between
+        $v_\text{ul}$ an the bottom of the grid, then $S$ won't fit. We can therefore
+        impose an upper bound on the max column in which $v_\text{ur}$ may exist:
+        ```Haskell
+            let rightBound = min rows (rows + left - i)
+            right <- [j | j <- [left + 1 .. rightBound], arr ! (i, j) == '#']
+        ```
+    </li>
+</ol>
+
+### Part 2
+
+The idea is the same as in part 1 except that we cannot depend on $v_\text{ul}$
+an $v_\text{ur}$ to share a row. Instead, we must test every combination of
+$v_\text{ul}$ and $v_\text{ur}$ such that $v_\text{ul}$ is "above" and to the
+left of $v_\text{ur}$. More technically, this means for $v_\text{ul} = (i,j)$
+and $v_\text{ur} = (ii,jj)$, we have:
+
+```Haskell
+(i <= ii && j < jj)
+```
+
+The other two corners are then tested for trees with:
+
+```Haskell
+-- the other two corners contain trees:
+   (i - diffj, j + diffi) `S.member` treeSet
+&& (ii - diffj, jj + diffi) `S.member` treeSet
+```
