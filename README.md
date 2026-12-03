@@ -3,7 +3,7 @@
 This is a repo dedicated to solving the annual
 [Advent of Code](https://adventofcode.com) challenge entirely in Haskell!
 
-## Downloading Your Inputs
+## Downloading your inputs
 
 The creator of AoC requests that we don't share our personalized inputs, so I
 wrote a helpful bash script, [`fetch-inputs.sh`](/fetch-inputs.sh). To use it,
