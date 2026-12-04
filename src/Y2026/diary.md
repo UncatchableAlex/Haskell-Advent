@@ -116,7 +116,7 @@ where
 (diffi, diffj) = (i - ii, j - jj)
 ```
 
-##[Day 4](Days/Day4.hs)
+## [Day 4](Days/Day4.hs)
 
 <p>
 Today was satisfying because a single function could be used to satisfy both
