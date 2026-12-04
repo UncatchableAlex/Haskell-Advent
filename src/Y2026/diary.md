@@ -116,7 +116,7 @@ where
 (diffi, diffj) = (i - ii, j - jj)
 ```
 
-[## Day 4](Days/Day4.hs)
+##[Day 4](Days/Day4.hs)
 
 <p>
 Today was satisfying because a single function could be used to satisfy both
@@ -128,7 +128,7 @@ $i \in \{0,\ldots, |B|\}$
 <p>
 
 To solve the decision problem, we compare the $j$'th position in the $n$'th
-repetition ofthe pattern (of size $i$) across all $n$s. For example in the
+repetition of the pattern (of size $i$) across all $n$s. For example in the
 barcode `??bg?v??`, we try $i = 3$ and get
 
 ```
@@ -137,8 +137,8 @@ B =    ??b g?v ??
 j^:    ^   ^   ^
 ```
 
-When $j=0$ we see that $p_0$ must be $g$ because the $0$th element in each
-repetition is either $g$ or $?$. When we repeat the process for $j=1$, we get
+When $j=0$ we see that $p_0$ must be 'g' because the $0$th element in each
+repetition is either 'g' or '?'. When we repeat the process for $j=1$, we get
 that $p_1$ can be anything. However, when we try $j=3$ we get a contradiction:
 
 ```
@@ -147,7 +147,7 @@ B =    ??b g?v ??
 j^:      ^   ^
 ```
 
-$p[2]$ must be both $b$ and $v$. But it can't be both, so $i = 3$ is impossible.
+$p[2]$ must be both 'b' and 'v'. But it can't be both, so $i = 3$ is impossible.
 
 </p>
 
