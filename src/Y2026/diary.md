@@ -251,7 +251,7 @@ For some visual intuition of what is happening here, I made a graph of all the
 possible locations of each corner given by trilateration, and then the correct
 coordinates labeled
 
-![corner trilateration pic](resources/day6_corners.png)
+<img src="resources/day6_corners.png" width="300" height="300">
 
 Given an additional coordinate value, we can then trilaterate the target value:
 
