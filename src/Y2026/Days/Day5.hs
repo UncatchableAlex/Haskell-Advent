@@ -28,15 +28,17 @@ pInput = sepBy (char '[' *> pInner <* char ']') (char ' ') <* eol
     pInner :: Parser (Int -> Int)
     pInner =
       choice
-        [ try $ do
-            x <- decimal
-            _ <- chunk "->"
-            y <- decimal
-            pure $ replace x y,
+        -- parse replacement button, A->B
+        [ try $ replace <$> (decimal <* chunk "->") <*> decimal,
+          -- parse digit button, A
           (\i x -> 10 * x + i) <$> (decimal),
+          -- parse multiplication button, *A
           (\i x -> x * i) <$> (char '*' *> decimal),
+          -- parse division button, /A
           (\i x -> x `div` i) <$> (char '/' *> decimal),
+          -- parse oct button
           pure (\x -> read (showOct x $ "") :: Int) <* chunk "oct",
+          -- parse bksp button
           pure (`div` 10) <* chunk "bksp"
         ]
 
