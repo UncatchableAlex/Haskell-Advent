@@ -209,21 +209,21 @@ sideLengthFromCorners = map (withinDist sideLength) corners
 
 This part was much harder. At first, it doesn't seem like there is enough
 information to solve at all because when we try to apply the same technique as
-in part 1 --- finding the intersection of all coordinates sets that are a known
-distance from the given points --- we are left with multiple possible solutions.
-The issue is that the "Manhattan set" of all points with Manhattan distance $d$
-to a point $p$, they form a diamond shape. If the mutual intersection of theee
-such Manhattan sets fall on the same line, then the solution is underdetermined.
-Therefore, the naive strategy of measuring the distance from each $p_i$ to the
-node labeled 2026, and then finding the intersection of the Manhattan sets is
-not good enough on its own. This naive approach is a form of
+in part 1 &mdash; finding the intersection of all coordinates sets that are a
+known distance from the given points &mdash; we are left with multiple possible
+solutions. The issue is that the "Manhattan set" of all points with Manhattan
+distance $d$ to a point $p$ forms a diamond shape. If the mutual intersection of
+these Manhattan sets fall on the same line, then the solution is
+underdetermined. Therefore, the naive strategy of measuring the distance from
+each $p_i$ to the node labeled 2026 (and then finding the intersection of the
+Manhattan sets) is not good enough on its own. This naive approach is a form of
 [trilateration](https://en.wikipedia.org/wiki/Trilateration).
 
-Instead, the strategy is to find coordinate value of a single corner. We already
-know the labels of the corners from part 1, so when we use the previously
-described manahattan set intersection approach to get a list of possible
-coordinates for each corner, we can then infer which ones work using our
-knowledge of the grid side length:
+Instead, the correct strategy is to find the coordinate value of a single
+corner. We already know the corners' labels from part 1, so when we use the
+previously described manahattan set intersection approach to get a list of
+possible coordinates for each corner, we can then infer which ones work using
+our knowledge of the grid side length:
 
 ```Haskell
 -- from the list of coordinates (from trilateration) describing the possible location of the principalCorner,
@@ -251,7 +251,7 @@ For some visual intuition of what is happening here, I made a graph of all the
 possible locations of each corner given by trilateration, and then the correct
 coordinates labeled
 
-[corner trilateration pic](resources/day6_corners.png)
+![corner trilateration pic](resources/day6_corners.png)
 
 Given an additional coordinate value, we can then trilaterate the target value:
 
