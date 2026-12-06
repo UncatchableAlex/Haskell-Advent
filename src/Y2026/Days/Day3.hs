@@ -46,5 +46,5 @@ part2 arr = sum $ do
 day3 :: IO (Int, Int)
 day3 = do
   content <- readFile "src/Y2026/inputs/day3.txt"
-  let run = pInput >>= (\a -> pure $ (part1 a, part2 a))
+  let run = (\a -> (part1 a, part2 a)) <$> pInput
   pure $ parse' content run

@@ -162,3 +162,26 @@ identicalAcrossHops j =
 ```
 
 </p>
+
+## [Day 5](Days/Day5.hs)
+
+Today was an excellent day for all Haskell users who enjoy writing parsers! The
+most idiomatic way to approach Day 5, in my opinion, is to write a parser that
+converts the input into a list of functions. From there, part 1 was a one-liner:
+
+```Haskell
+-- just combine every 3 possible combos of our buttons
+part1 :: [Int -> Int] -> Int
+part1 fs = sum $ nub $ [(f3 . f2 . f1) 0 | f1 <- fs, f2 <- fs, f3 <- fs]
+```
+
+For the second part, a simple memoized BFS was sufficient. For the memoization
+data structure, I selected a flag array of length 10000, sufficient to cover all
+four-digit numbers.
+
+Surprisingly, the hardest part of today was figuring out how to write the
+`replace` function for substituting individual digits in a number. Sure you
+could just convert to a string, but that is slow and lame. Instead I wasted a
+bunch of time writing a math version and then even more time debugging my entire
+solution because `replace` had a nasty edge case that I had failed to spot.
+Oops.
