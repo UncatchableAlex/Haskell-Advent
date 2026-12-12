@@ -270,8 +270,13 @@ The first part of day 7 was extremely straightforward because, when graphed, the
 path from "SHOVEL" to any defined node, contained no cyclic dependencies. If we
 were to make a dependency tree on "SHOVEL" it may look something like this:
 
-a b c d e \ | / \ /\
-f g \ / SHOVEL
+```
+a  b  c   d   e 
+ \ | /     \ /
+   f        g 
+    \      / 
+     SHOVEL
+```
 
 The acyclic nature of this graph, makes evaluating SHOVEL easy because we can
 recursively evaluate and resolve each child node in sequence. Part 2 was not so
@@ -282,11 +287,13 @@ kind.
 Part 2 was a full-blown linear system. It had a dependency graph that looked
 something like
 
-    a   ----   b  -- c
-     \         |  /  |  
-      d        e  -- f
-        \    /
-           X
+```
+a   ----   b  -- c
+ \         |  /  |  
+  d        e  -- f
+    \    /
+       X
+```
 
 With some sections becoming almost or entirely fully-connected. In the spirit of
 Christmas, I tried to avoid performing a matrix solve with my
@@ -310,15 +317,17 @@ $$
 x_k = \frac{1}{1-a_k}\sum_{i \neq k} a_i x_i
 $$
 
-The hope was that by solving x_k, I could continue to solve other variables with
-acyclic dependencies on x_k, and trigger a chain-reaction of easy solves. My
-code worked in testing, and effectively dealt with cases like
+The hope was that by solving $x_k$, I could continue to solve other variables
+with acyclic dependencies on $x_k$, and trigger a chain-reaction of easy solves.
+My code worked in testing, and effectively dealt with cases like
 
-            f - e
-            |   |
-    a - b - c - d
-    |
-    X
+```
+        f - e
+        |   |
+a - b - c - d
+|
+X
+```
 
 where `c` effectively depends on its own value. Unfortunately, it failed in
 situations where the graph became more connected. My puzzle input did not permit
