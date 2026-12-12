@@ -261,3 +261,69 @@ sols = case pcCoord of
   Just c -> trilaterate m ((principalCorner, c) : fixed) target
   Nothing -> error "no coord found for principal corner"
 ```
+
+## [Day 7](Days/Day7.hs)
+
+### Part 1
+
+The first part of day 7 was extremely straightforward because, when graphed, the
+path from "SHOVEL" to any defined node, contained no cyclic dependencies. If we
+were to make a dependency tree on "SHOVEL" it may look something like this:
+
+a b c d e \ | / \ /\
+f g \ / SHOVEL
+
+The acyclic nature of this graph, makes evaluating SHOVEL easy because we can
+recursively evaluate and resolve each child node in sequence. Part 2 was not so
+kind.
+
+### Part 2
+
+Part 2 was a full-blown linear system. It had a dependency graph that looked
+something like
+
+    a   ----   b  -- c
+     \         |  /  |  
+      d        e  -- f
+        \    /
+           X
+
+With some sections becoming almost or entirely fully-connected. In the spirit of
+Christmas, I tried to avoid performing a matrix solve with my
+[linear algebra library](../Util/LA.hs) because that felt like cheating. Linear
+algebra is real math, and these solutions are supposed to be more widely
+accessible. However, I eventually gave up on writing a bespoke solution and was
+instead forced to solve a nearly 1000 x 1000 matrix with a call to a very slow
+Gauss-Jordan elimination library function. My proposed technique before giving
+up was to resolve all acyclic portions of the graph before searching for
+variables I could resolve with a single cycle. The idea was that if, after
+resolving all the acyclic portions, I could find a chunk of the graph that had
+only a singular circular dependency, I could solve the cyclic variable
+
+$$
+x_k = a_k x_k + \sum_{i \neq k} a_i x_i
+$$
+
+with
+
+$$
+x_k = \frac{1}{1-a_k}\sum_{i \neq k} a_i x_i
+$$
+
+The hope was that by solving x_k, I could continue to solve other variables with
+acyclic dependencies on x_k, and trigger a chain-reaction of easy solves. My
+code worked in testing, and effectively dealt with cases like
+
+            f - e
+            |   |
+    a - b - c - d
+    |
+    X
+
+where `c` effectively depends on its own value. Unfortunately, it failed in
+situations where the graph became more connected. My puzzle input did not permit
+such a solution, and thus I was forced to resort to more cookie-cutter linear
+techniques (ie. a matrix solve). To be honest, next time I find myself with the
+option to create a bespoke linear solver, I won't do it. Writing these types of
+programs is seriously hard work, and established techniques accomplish the same
+result (even if they aren't in the spirit of advent).

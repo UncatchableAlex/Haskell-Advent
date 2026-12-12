@@ -59,7 +59,7 @@ part2 machines = sum $ map fixMachine machines
       let n = length dials
           arr = arrayify2d $ transpose ([[changeType i button | i <- [0 .. n - 1]] | button <- buttons] ++ [map fromIntegral dials])
           arrInt = arrayify2d $ transpose ([[fromEnum $ i `elem` button | i <- [0 .. n - 1]] | button <- buttons])
-          (ref, frees) = gausselim arr
+          (ref, frees) = gausselim arr 1
           x = backSub ref frees arrInt dials
        in sum x
 
