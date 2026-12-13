@@ -363,7 +363,7 @@ T_n^{-1}(x) = \frac{-1 + \sqrt{1 + 8x}}{2}
 $$
 
 From there, we have to figure out how far $i_n$ is from the end of output after
-the $k = \lceil T_n^(-1)(i_n) \rceil$-th step. I do that calculation with
+the $k = \lceil T_n^{-1}(i_n)\rceil$-th step. I do that calculation with
 
 ```Haskell
         -- This is the number of steps it takes to generate i_n
