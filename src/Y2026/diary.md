@@ -337,7 +337,7 @@ option to create a bespoke linear solver, I won't do it. Writing these types of
 programs is seriously hard work, and established techniques accomplish the same
 result (even if they aren't in the spirit of advent).
 
-## [Day 8](src/Days/Day8.hs)
+## [Day 8](Days/Day8.hs)
 
 ### Part 1
 
@@ -363,7 +363,7 @@ T_n^{-1}(x) = \frac{-1 + \sqrt{1 + 8x}}{2}
 $$
 
 From there, we have to figure out how far $i_n$ is from the end of output after
-the $k = \ceil{T_n^(-1)(i_n)}$-th step. I do that calculation with
+the $k = \lceil T_n^(-1)(i_n)} \rceil$-th step. I do that calculation with
 
 ```Haskell
         -- This is the number of steps it takes to generate i_n
@@ -385,9 +385,8 @@ abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccde
 abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccd
 ```
 
-notice that the `d` which appears at the end of the 10-th fold, comes from the
-10th position in the sequence. This is the exact recurrence relation I exploit
-with
+notice that the `d` which appears at the end of the 10th fold, comes from the
+10th position in the sequence. This is the exact recurrence I exploit with
 
 ```Haskell
 next = fromIntegral steps + di - m
