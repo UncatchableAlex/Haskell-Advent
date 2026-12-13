@@ -319,7 +319,7 @@ $$
 
 The hope was that by solving $x_k$, I could continue to solve other variables
 with acyclic dependencies on $x_k$, and trigger a chain-reaction of easy solves.
-My code worked in testing, and effectively dealt with cases like
+My code worked in testing and effectively dealt with cases like
 
 ```
         f - e
@@ -336,3 +336,70 @@ techniques (ie. a matrix solve). To be honest, next time I find myself with the
 option to create a bespoke linear solver, I won't do it. Writing these types of
 programs is seriously hard work, and established techniques accomplish the same
 result (even if they aren't in the spirit of advent).
+
+## [Day 8](src/Days/Day8.hs)
+
+### Part 1
+
+I solved naively like in the example. I didn't expect this to work for part 2,
+but it took 3 minutes and unlocked the second part.
+
+### Part 2
+
+The revealed second half of the puzzle did not surprise me in the slightest. I
+was actually considering how to go about solving for much larger inputs as I was
+generating the naive method for the first part. My idea is to identify each
+letter requested for the output individually. For the $n$th letter of output at
+position $i_n$, we first solve for how many steps it takes to generate an input
+that long. This can be done by using the inverse of the
+[triangle equation](https://en.wikipedia.org/wiki/Triangular_number)
+
+$$
+T_n = \frac{n(n+1)}{1}
+$$
+
+$$
+T_n^{-1}(x) = \frac{-1 + \sqrt{1 + 8x}}{2}
+$$
+
+From there, we have to figure out how far $i_n$ is from the end of output after
+the $k = \ceil{T_n^(-1)(i_n)}$-th step. I do that calculation with
+
+```Haskell
+        -- This is the number of steps it takes to generate i_n
+        steps = ceiling $ inv $ fromIntegral i
+
+        -- distance of the ith character from the end of the step
+        -- this distance should match where the character was from the start of the previous step
+        di = (t $ fromInteger $ steps) - i
+```
+
+We now know that the $n$th character at position $i_n$ must have appeared `di`
+indices after $k$. To verify this behavior, check the example provided on the
+problem:
+
+```
+Step 10:
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccde
+         ^^^^^^^^^^                               vvvvvvvvvv
+abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccd
+```
+
+notice that the `d` which appears at the end of the 10-th fold, comes from the
+10th position in the sequence. This is the exact recurrence relation I exploit
+with
+
+```Haskell
+next = fromIntegral steps + di - m
+```
+
+I subtract $m$ which is the length of the seed because it isn't part of the
+recurrence, but it is still included in the indexing according to the problem.
+
+By recursing on `next`, we eventually obtain an index that is small enough to
+solve naively. I repeat this process for every character in the final output
+sequence
+
+```Haskell
+map back [start - m .. start + len - m - 1]
+```

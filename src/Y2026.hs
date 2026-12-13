@@ -9,7 +9,7 @@ import Y2026.Days.Day3 (day3)
 import Y2026.Days.Day4 (day4)
 import Y2026.Days.Day5 (day5)
 import Y2026.Days.Day6 (day6)
-import Y2026.Days.Day7 (day7)
+-- import Y2026.Days.Day7 (day7)
 import Y2026.Days.Day8 (day8)
 import Y2026.Days.Day9 (day9)
 
@@ -21,7 +21,7 @@ days =
     day4,
     day5,
     day6,
-    day7,
+    day1, -- day7,
     day8,
     day9,
     day10,
